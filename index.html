@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+.menu { cursor: pointer; color: #fff; }
+.clientes-img { width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+.producto { background: #fff; margin: 20px; padding: 15px; border-radius: 10px; width: 260px; display: inline-block; vertical-align: top; position: relative; }
+.producto img { width: 100%; border-radius: 10px; }
+.wp-btn, .bot-btn { width: 45px; height: 45px; border-radius: 50%; position: absolute; right: 10px; cursor: pointer; display: flex; justify-content: center; align-items: center; color: #fff; font-size: 20px; }
+.wp-btn { background: #25d366; bottom: 10px; }
+.bot-btn { background: #007bff; bottom: 60px; }
+#chatbot-box { width: 300px; height: 380px; background: white; position: fixed; bottom: 90px; right: 20px; border-radius: 10px; display: none; padding: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.3);}
+#chat-log { height: 300px; overflow-y: auto; border: 1px solid #ddd; padding: 5px; }
+#admin-panel { display: none; background:#fff; padding:20px; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); width:300px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.3);}
+</style>
+</head>
+<body>
+
+
+<header>
+<div><strong>DS STORE 200</strong></div>
+<div class="search-bar"><input type="text" placeholder="Buscar ropa..." /></div>
+<img src="cliente.png" class="clientes-img" onclick="mostrarInfo()" />
+</header>
+
+
+<div id="info-box" style="display:none; padding:20px; background:#fff; margin:20px; border-radius:10px;">
+<h2>¿Quiénes somos?</h2>
+<p>Puedes editar este texto en el panel administrador.</p>
+<h3>Principios</h3>
+<p>Editable también.</p>
+</div>
+
+
+<div id="productos-container">
+
+
+<!-- PRODUCTO EJEMPLO -->
+<div class="producto">
+<img src="camisa1.jpg" />
+<h3>Camisa Negra</h3>
+<p>Talla: M</p>
+<p>Precio: $40.000</p>
+<div class="bot-btn" onclick="abrirChat()">🤖</div>
+<a class="wp-btn" href="https://wa.me/573001234567" target="_blank">📞</a>
+</div>
+
+
+</div>
+
+
+<!-- CHATBOT -->
+<div id="chatbot-box">
+<h3>Asistente DS</h3>
+<div id="chat-log"></div>
+<input id="chat-input" type="text" placeholder="Escribe una talla o prenda..." style="width:100%; padding:5px;" onkeypress="if(event.key==='Enter') responder()" />
+</div>
+
+
+<script>
+function abrirChat(){
+const box = document.getElementById('chatbot-box');
+box.style.display = box.style.display === 'none' ? 'block' : 'none';
+}
+
+
+function mostrarInfo(){
+const box = document.getElementById('info-box');
+box.style.display = box.style.display === 'none' ? 'block' : 'none';
+}
+
+
+function responder(){
+let input = document.getElementById("chat-input").value.toLowerCase();
+let log = document.getElementById("chat-log");
+log.innerHTML += `<div><b>Tú:</b> ${input}</div>`;
+
+
+let respuesta = "No encontré nada, intenta con 'camisa', 'pantalón' o una talla como 'M', 'L', 'S'.";
+
+
+if(input.includes("camisa")) respuesta = "Tenemos camisas en tallas S, M, L";
+if(input.includes("m")) respuesta = "Tenemos varias prendas talla M disponibles";
+
+
+log.innerHTML += `<div><b>Bot:</b> ${respuesta}</div>`;
+document.getElementById("chat-input").value = "";
+}
+</script>
+
+
+</body>
+</html>
